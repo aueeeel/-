@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>нямнямням</title>
+    <meta name="description" content="интерактивный розовый сайт">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pink: {
+                            light: "#FFD6E0",
+                            medium: "#FF9BB3",
+                            dark: "#FF6B8B"
+                        }
+                    },
+                    fontFamily: {
+                        cute: ["'Comic Neue'", "cursive", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .flower {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #FF9BB3;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+        .flower:before, .flower:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #FF9BB3;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+        .flower:before {
+            transform: rotate(60deg);
+        }
+        .flower:after {
+            transform: rotate(-60deg);
+        }
+        .flower-center {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #FFD6E0;
+            border-radius: 50%;
+            top: 7.5px;
+            left: 7.5px;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #FF6B8B;
+            transform: rotate(45deg);
+            animation: fall linear forwards;
+            opacity: 0.8;
+            z-index: 10;
+        }
+        .heart:before, .heart:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #FF6B8B;
+            border-radius: 50%;
+        }
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+        .heart:after {
+            top: 0;
+            left: -15px;
+        }
+        
+        .falling-flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #FF9BB3;
+            border-radius: 50%;
+            animation: fall linear forwards, rotate linear infinite;
+            opacity: 0.7;
+            z-index: 10;
+        }
+        .falling-flower:before, .falling-flower:after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #FF9BB3;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+        .falling-flower:before {
+            transform: rotate(60deg);
+        }
+        .falling-flower:after {
+            transform: rotate(-60deg);
+        }
+        .falling-flower-center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #FFD6E0;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+            z-index: 11;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-pink-light flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <!-- Flower elements -->
+    <div class="flower" style="top: 10%; left: 15%;"></div>
+    <div class="flower-center" style="top: calc(10% + 7.5px); left: calc(15% + 7.5px);"></div>
+        
+    <div class="flower" style="top: 80%; left: 80%;"></div>
+    <div class="flower-center" style="top: calc(80% + 7.5px); left: calc(80% + 7.5px);"></div>
+        
+    <div class="flower" style="top: 20%; right: 20%;"></div>
+    <div class="flower-center" style="top: calc(20% + 7.5px); right: calc(20% + 7.5px);"></div>
+
+    <div class="text-center max-w-md mx-auto">
+        <h1 class="text-5xl md:text-6xl font-bold text-pink-dark mb-8 font-cute">
+            нямнямням
+        </h1>
+                
+        <div id="mainButtons" class="space-y-4">
+            <button 
+                class="w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                       text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                onclick="showHelloOptions()">
+                привет
+            </button>
+                    
+            <button 
+                class="w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                       text-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                onclick="showGoodbyeMessage()">
+                пока
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showHelloOptions() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="grid grid-cols-3 gap-4">
+                    <button 
+                        class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="dontPress()">
+                        не нажимать
+                    </button>
+                    <button 
+                        class="bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="mirror()">
+                        зеркало признания
+                    </button>
+                    <button 
+                        class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="flirt()">
+                        флирт
+                    </button>
+                </div>
+                <button 
+                    class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                           text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    onclick="location.reload()">
+                    назад
+                </button>
+                <button 
+                    class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                           text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    onclick="feedback()">
+                    отзыв
+                </button>
+            `;
+        }
+        
+        function showGoodbyeMessage() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">согласись хоть раз и нажми на привет пж, я тут не придумал</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+
+        function dontPress() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">ну реально, лучше не нажимай</p>
+                    <button 
+                        class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="dontPress2()">
+                        ну давай
+                    </button>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+
+        function dontPress2() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">ты уверена?</p>
+                    <button 
+                        class="bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="dontPressFinal()">
+                        да
+                    </button>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+
+        function dontPressFinal() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">вы нажали, теперь с вас сторис с моей песенкой</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+            createHearts();
+        }
+        
+        function createHearts() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    // Create heart
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '-30px';
+                    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    // Create flower
+                    const flower = document.createElement('div');
+                    flower.className = 'falling-flower';
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.top = '-40px';
+                    flower.style.animationDuration = Math.random() * 3 + 3 + 's';
+                    flower.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(flower);
+                    
+                    const flowerCenter = document.createElement('div');
+                    flowerCenter.className = 'falling-flower-center';
+                    flower.appendChild(flowerCenter);
+                    
+                    // Remove elements after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                        flower.remove();
+                    }, 6000);
+                }, i * 200);
+            }
+        }
+
+        function mirror() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">нажми, чтобы узнать кто сегодня самый красивый человек</p>
+                    <button 
+                        class="bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="mirrorFinal()">
+                        показать
+                    </button>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+
+        function mirrorFinal() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">ты же знала что это ты</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+            createHearts();
+        }
+
+        function flirt() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">приветик)), ты случайно не рамиль гисматулин</p>
+                    <div class="flex gap-4 justify-center">
+                        <button 
+                            class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                                   text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                            onclick="flirtYes()">
+                            да
+                        </button>
+                        <button 
+                            class="bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                                   text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                            onclick="flirtNo()">
+                            нет
+                        </button>
+                    </div>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+
+        function flirtYes() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">приходи на треню</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+            createHearts();
+        }
+
+        function flirtNo() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">тогда почему я падаю при виде тебя</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+        
+        function feedback() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-xl mb-4">лайк или дизлайк</p>
+                    <div class="flex gap-4 justify-center">
+                        <button 
+                            class="bg-pink-medium hover:bg-pink-dark text-white font-bold py-4 px-6 rounded-full
+                                   text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                            onclick="feedbackLike()">
+                            лайк
+                        </button>
+                        <button 
+                            class="bg-pink-dark hover:bg-pink-medium text-white font-bold py-4 px-6 rounded-full
+                                   text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                            onclick="feedbackDislike()">
+                            дизлайк
+                        </button>
+                    </div>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+        
+        function feedbackLike() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">спасибо за лайк ❤️</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-dark hover:bg-pink-medium text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+            createHearts();
+        }
+        
+        function feedbackDislike() {
+            document.getElementById('mainButtons').innerHTML = `
+                <div class="text-center">
+                    <p class="text-pink-dark text-2xl mb-4">ну и ладно, я всё равно тебя люблю</p>
+                    <button 
+                        class="mt-4 w-full bg-pink-medium hover:bg-pink-dark text-white font-bold py-3 px-6 rounded-full
+                               text-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
+                        onclick="location.reload()">
+                        назад
+                    </button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
