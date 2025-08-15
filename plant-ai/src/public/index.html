@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Plant AI</title>
+	<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>Определи растение и проблемы</h1>
+		<div class="card">
+			<h2>Загрузка фото</h2>
+			<form id="uploadForm">
+				<input type="file" name="image" accept="image/*" />
+				<button type="submit">Анализ</button>
+			</form>
+		</div>
+		<div class="card">
+			<h2>Сделать фото с камеры</h2>
+			<video id="video" autoplay playsinline></video>
+			<canvas id="canvas" class="hidden"></canvas>
+			<div class="actions">
+				<button id="startCam">Включить камеру</button>
+				<button id="shot">Сфотографировать</button>
+			</div>
+		</div>
+		<div id="result" class="card hidden"></div>
+		<div id="history" class="card"></div>
+	</div>
+	<script src="/static/app.js"></script>
+</body>
+</html>

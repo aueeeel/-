@@ -1,0 +1,47 @@
+{
+	"plants": [
+		{ "scientific": "Rosa rubiginosa", "aliases": ["Rose"], "problems": ["aphids","powdery_mildew","black_spot"] },
+		{ "scientific": "Solanum lycopersicum", "aliases": ["Tomato"], "problems": ["late_blight","early_blight","nitrogen_def","blossom_end_rot"] },
+		{ "scientific": "Capsicum annuum", "aliases": ["Pepper"], "problems": ["aphids","spider_mites","sunscald"] },
+		{ "scientific": "Ficus elastica", "aliases": ["Rubber plant"], "problems": ["overwatering","spider_mites","root_rot"] },
+		{ "scientific": "Epipremnum aureum", "aliases": ["Pothos","Devil's ivy"], "problems": ["overwatering","chlorosis"] },
+		{ "scientific": "Monstera deliciosa", "aliases": ["Monstera"], "problems": ["overwatering","thrips","underwatering"] },
+		{ "scientific": "Sansevieria trifasciata", "aliases": ["Snake plant"], "problems": ["overwatering","mealybugs"] },
+		{ "scientific": "Ocimum basilicum", "aliases": ["Basil"], "problems": ["downy_mildew","leaf_spot","aphids"] },
+		{ "scientific": "Mentha spicata", "aliases": ["Mint"], "problems": ["rust","aphids"] },
+		{ "scientific": "Fragaria × ananassa", "aliases": ["Strawberry"], "problems": ["gray_mold","powdery_mildew","spider_mites"] },
+		{ "scientific": "Cucumis sativus", "aliases": ["Cucumber"], "problems": ["powdery_mildew","downy_mildew","anthracnose"] },
+		{ "scientific": "Citrus limon", "aliases": ["Lemon"], "problems": ["chlorosis","scale_insects","sooty_mold"] },
+		{ "scientific": "Lavandula angustifolia", "aliases": ["Lavender"], "problems": ["root_rot","underwatering"] }
+	],
+	"problems": [
+		{ "key": "aphids", "title": "Aphids", "description": "Sap-sucking insects on new growth", "severity": 2 },
+		{ "key": "powdery_mildew", "title": "Powdery Mildew", "description": "White powder on leaves", "severity": 3 },
+		{ "key": "black_spot", "title": "Black Spot", "description": "Black circular spots on rose leaves", "severity": 3 },
+		{ "key": "late_blight", "title": "Late Blight", "description": "Dark lesions and fruit rot", "severity": 4 },
+		{ "key": "early_blight", "title": "Early Blight", "description": "Concentric ring spots on older leaves", "severity": 3 },
+		{ "key": "nitrogen_def", "title": "Nitrogen Deficiency", "description": "Older leaves yellowing", "severity": 2 },
+		{ "key": "blossom_end_rot", "title": "Blossom End Rot", "description": "Sunken black end on fruits due to calcium imbalance", "severity": 2 },
+		{ "key": "spider_mites", "title": "Spider Mites", "description": "Speckled leaves, webbing", "severity": 3 },
+		{ "key": "sunscald", "title": "Sunscald", "description": "Bleached patches due to intense sun", "severity": 2 },
+		{ "key": "overwatering", "title": "Overwatering", "description": "Droopy leaves, soggy soil", "severity": 2 },
+		{ "key": "root_rot", "title": "Root Rot", "description": "Roots brown and mushy, plant wilting", "severity": 4 },
+		{ "key": "chlorosis", "title": "Chlorosis", "description": "Yellowing between veins", "severity": 2 },
+		{ "key": "thrips", "title": "Thrips", "description": "Silvery streaks and deformed leaves", "severity": 3 },
+		{ "key": "mealybugs", "title": "Mealybugs", "description": "Cottony clusters on stems/leaves", "severity": 3 },
+		{ "key": "downy_mildew", "title": "Downy Mildew", "description": "Yellow patches and fuzzy growth underside leaves", "severity": 3 },
+		{ "key": "leaf_spot", "title": "Leaf Spot", "description": "Small brown/black lesions on leaves", "severity": 2 },
+		{ "key": "rust", "title": "Rust", "description": "Orange pustules on leaf undersides", "severity": 2 },
+		{ "key": "gray_mold", "title": "Gray Mold (Botrytis)", "description": "Gray fuzzy growth on berries/flowers", "severity": 3 },
+		{ "key": "anthracnose", "title": "Anthracnose", "description": "Sunken dark lesions on leaves and stems", "severity": 3 },
+		{ "key": "scale_insects", "title": "Scale Insects", "description": "Hard shells on stems/leaves, sticky honeydew", "severity": 3 },
+		{ "key": "sooty_mold", "title": "Sooty Mold", "description": "Black mold growing on honeydew residue", "severity": 1 },
+		{ "key": "underwatering", "title": "Underwatering", "description": "Crispy leaves, dry soil", "severity": 2 }
+	],
+	"recommendations": [
+		{ "problem": "aphids", "title": "Control aphids", "steps": ["Spray with water to knock off","Apply insecticidal soap","Introduce ladybugs"] },
+		{ "problem": "powdery_mildew", "title": "Treat powdery mildew", "steps": ["Improve airflow","Avoid overhead watering","Use potassium bicarbonate spray"] },
+		{ "problem": "late_blight", "title": "Manage late blight", "steps": ["Remove infected leaves","Use copper fungicide","Avoid wet foliage"] },
+		{ "problem": "overwatering", "title": "Fix overwatering", "steps": ["Let soil dry","Check drainage holes","Repot with well-draining mix"] }
+	]
+}

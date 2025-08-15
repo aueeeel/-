@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Prisma schema file
+// Datasource and generator defined by prisma init
+
+model Plant {
+  id           Int           @id @default(autoincrement())
+  scientific   String
+  common       String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  detections   Detection[]
+  problems     PlantProblem[]
+  aliases      PlantAlias[]
+
+  @@index([scientific])
+}
+
+model PlantAlias {
+  id       Int    @id @default(autoincrement())
+  value    String
+  plant    Plant  @relation(fields: [plantId], references: [id])
+  plantId  Int
+
+  @@unique([plantId, value], name: "plantId_value")
+}
+
+model Problem {
+  id           Int              @id @default(autoincrement())
+  key          String           @unique
+  title        String
+  description  String
+  severity     Int              @default(1)
+  recommendations Recommendation[]
+  plants       PlantProblem[]
+  detections   DetectionProblem[]
+
+  @@index([key])
+}
+
+model Recommendation {
+  id           Int        @id @default(autoincrement())
+  title        String
+  content      String?
+  problem      Problem    @relation(fields: [problemId], references: [id])
+  problemId    Int
+  steps        RecommendationStep[]
+}
+
+model RecommendationStep {
+  id                Int              @id @default(autoincrement())
+  order             Int              @default(0)
+  text              String
+  recommendation    Recommendation   @relation(fields: [recommendationId], references: [id])
+  recommendationId  Int
+
+  @@index([recommendationId, order])
+}
+
+model Detection {
+  id           Int        @id @default(autoincrement())
+  imagePath    String
+  source       String
+  identifiedAt DateTime    @default(now())
+  plant        Plant?      @relation(fields: [plantId], references: [id])
+  plantId      Int?
+  problems     DetectionProblem[]
+}
+
+model PlantProblem {
+  id       Int    @id @default(autoincrement())
+  plant    Plant  @relation(fields: [plantId], references: [id])
+  plantId  Int
+  problem  Problem @relation(fields: [problemId], references: [id])
+  problemId Int
+
+  @@unique([plantId, problemId], name: "plantId_problemId")
+}
+
+model DetectionProblem {
+  id           Int      @id @default(autoincrement())
+  detection    Detection @relation(fields: [detectionId], references: [id])
+  detectionId  Int
+  problem      Problem   @relation(fields: [problemId], references: [id])
+  problemId    Int
+  confidence   Float     @default(0)
+
+  @@unique([detectionId, problemId], name: "detectionId_problemId")
+}
